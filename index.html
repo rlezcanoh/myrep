@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Atención al Cliente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #003366;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #eef3f8;
+      border-left: 5px solid #003366;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 15px;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Centro de Atención al Cliente</h1>
+    <p>Estamos aquí para ayudarte</p>
+  </header>
+
+  <main>
+    <h2>¿Necesitas ayuda?</h2>
+    <p>
+      Nuestro equipo de atención al cliente está disponible para resolver tus dudas,
+      brindarte soporte y acompañarte en lo que necesites.
+    </p>
+
+    <div class="info-box">
+      <p>
+        💬 Puedes iniciar una conversación en tiempo real utilizando nuestro
+        <strong>chat en línea</strong>, disponible en la parte inferior de la pantalla.
+      </p>
+    </div>
+
+    <p>
+      También puedes contactarnos a través de nuestros canales habituales.
+      Nos comprometemos a brindarte una respuesta rápida y efectiva.
+    </p>
+  </main>
+
+  <footer>
+    © 2026 - Atención al Cliente
+  </footer>
+
+  <!-- ===== Código Web Chat ===== -->
+  <div id="divicw"
+       data-bind="0BDF0E3A-8BDF-4F2A-BDFB-038DBA141D32"
+       data-org=""
+       data-guid="df8d37c1-2df4-41b9-87f5-c2ce829509c6"></div>
+
+  <script>
+    {3}
+    var i = {
+      t: function () {
+        try {
+          var e = document.getElementById("divicw"),
+              t = document.createElement("script");
+          t.src = "https://media.imi.chat/widget/js/imichatinit.js?t=" + new Date().toISOString();
+          e.insertAdjacentElement("afterend", t);
+          t.addEventListener("load", function () {
+            console.log(new Date().toISOString(), "Livechat script loaded successfully!");
+          });
+          t.addEventListener("error", function () {
+            console.log(new Date().toISOString(), "Error loading Livechat script");
+            i.o(e);
+          });
+        } catch (e) {
+          console.error(e);
+        }
+      },
+      o: function (e) {
+        e.insertAdjacentHTML(
+          "afterend",
+          '<iframe id="tls_al_frm" frameborder="0" style="overflow:hidden;height:208px;width:394px;position:fixed;display:block;right:48px;bottom:12px;z-index:99999;display:none;"></iframe>'
+        );
+        var t = document.getElementById("tls_al_frm"),
+            n = t.contentWindow,
+            d = n.document;
+        d.open();
+        d.write("<!doctype html><html><head><meta charset='utf-8'><title>Untitled Document</title><style>body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#99a0b0;font-size:14px}.popover__content{background-color:#fbfbfe;padding:1.5rem;border-radius:5px;width:300px;box-shadow:0 2px 5px 0 rgba(0,0,0,0.26);position:relative}.popover__message{font-weight:600;color:#56627c;font-size:16px}.pull-left{float:left}.clearfix{clear:both}.hdr-txt{width:218px;margin-top:3px}.para-txt a{text-decoration:none;color:#005cde}.close-btn{position:absolute;right:15px;top:15px}.close-btn a{text-decoration:none;font-weight:400;color:#56627c;font-size:16px}</style></head><body><div class='popover__content'><div class='close-btn'><a href='#' onclick='closeTLSAlert()'>X</a></div><div class='popover__message'><div class='pull-left hdr-txt'>This browser version is not supported on LiveChat.</div></div><div class='clearfix'></div><p class='para-txt'>Please update your browser to the latest version and re-open the website to access the widget.</p></div><script>function closeTLSAlert(){window.parent.postMessage({key:'close_tls_alert',value:'close_tls_alert',action:'close_tls_alert'},'*');}<\/script></body></html>");
+        d.close();
+        t.style.display = 'block';
+        window.addEventListener('message', function (e) {
+          'close_tls_alert' === e.data.action && i.s();
+        });
+      },
+      s: function () {
+        var e = document.getElementById('tls_al_frm');
+        e && e.remove();
+      }
+    };
+    i.t();
+  </script>
+  <!-- ===== Fin Código Web Chat ===== -->
+
+</body>
+</html>
